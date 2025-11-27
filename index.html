@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON - Resumen y Ejemplo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+            font-size: 1.8em;
+        }
+
+        h3 {
+            color: #f093fb;
+            margin: 20px 0 10px 0;
+            font-size: 1.3em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #555;
+            text-align: justify;
+        }
+
+        .caracteristicas, .usos, .ventajas {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .caracteristicas p, .usos p, .ventajas p {
+            margin-bottom: 10px;
+        }
+
+        strong {
+            color: #f5576c;
+        }
+
+        .codigo {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .codigo .key {
+            color: #f92672;
+        }
+
+        .codigo .string {
+            color: #e6db74;
+        }
+
+        .codigo .number {
+            color: #ae81ff;
+        }
+
+        .codigo .boolean {
+            color: #66d9ef;
+        }
+
+        .libro {
+            border: 2px solid #f5576c;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .libro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.3);
+        }
+
+        .libro h3 {
+            color: #f5576c;
+            margin-top: 0;
+        }
+
+        .libro p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #f5576c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-top: 10px;
+        }
+
+        .disponible {
+            background: #28a745;
+        }
+
+        .no-disponible {
+            background: #dc3545;
+        }
+
+        .precio-tag {
+            background: #ffc107;
+            color: #333;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #f5576c;
+            font-size: 1.2em;
+        }
+
+        .elementos-list {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+        }
+
+        .elementos-list ul {
+            margin-left: 20px;
+        }
+
+        .elementos-list li {
+            margin: 10px 0;
+            color: #155724;
+        }
+
+        .comparacion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .comparacion-item {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .comparacion-item h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .comparacion-item ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .comparacion-item li {
+            margin: 5px 0;
+        }
+
+        footer {
+            background: #2d2d2d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .json-raw {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin: 20px 0;
+        }
+
+        .json-raw h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .json-raw pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .comparacion {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 JSON - JavaScript Object Notation</h1>
+            <p>Resumen, Uso y Ejemplo Práctico</p>
+        </header>
+
+        <div class="content">
+            <!-- RESUMEN -->
+            <section id="resumen">
+                <h2>¿Qué es JSON?</h2>
+                <p>
+                    <strong>JSON (JavaScript Object Notation)</strong> es un formato ligero de intercambio de datos 
+                    basado en texto que es fácil de leer y escribir para humanos, y simple de analizar y generar 
+                    para las máquinas. Aunque deriva de JavaScript, es independiente del lenguaje y puede ser 
+                    utilizado en prácticamente cualquier lenguaje de programación moderno.
+                </p>
+
+                <div class="caracteristicas">
+                    <h3>📋 Características Principales</h3>
+                    <p><strong>Sintaxis simple:</strong> Utiliza una estructura de pares clave-valor similar a los objetos de JavaScript.</p>
+                    <p><strong>Legible:</strong> Su formato de texto plano es fácil de entender y editar manualmente.</p>
+                    <p><strong>Ligero:</strong> Menos verboso que XML, lo que resulta en archivos más pequeños y transferencias más rápidas.</p>
+                    <p><strong>Universal:</strong> Soportado nativamente por la mayoría de lenguajes de programación modernos.</p>
+                    <p><strong>Estructura jerárquica:</strong> Permite anidar objetos y arrays para representar datos complejos.</p>
+                </div>
+
+                <div class="usos">
+                    <h3>🎯 Usos Comunes</h3>
+                    <p><strong>APIs REST:</strong> Formato estándar para el intercambio de datos entre cliente y servidor en aplicaciones web.</p>
+                    <p><strong>Configuración:</strong> Archivos de configuración para aplicaciones y frameworks (package.json, tsconfig.json, etc.).</p>
+                    <p><strong>Almacenamiento de datos:</strong> Bases de datos NoSQL como MongoDB utilizan documentos tipo JSON.</p>
+                    <p><strong>Intercambio de datos:</strong> Transferencia de información entre diferentes sistemas y plataformas.</p>
+                    <p><strong>Web Storage:</strong> LocalStorage y SessionStorage en navegadores almacenan datos en formato JSON.</p>
+                </div>
+
+                <div class="ventajas">
+                    <h3>✨ Ventajas de JSON</h3>
+                    <p><strong>Fácil de aprender:</strong> Sintaxis intuitiva y similar a la notación de objetos en muchos lenguajes.</p>
+                    <p><strong>Parsing rápido:</strong> Los navegadores y lenguajes modernos pueden procesar JSON muy eficientemente.</p>
+                    <p><strong>Menos redundante:</strong> Comparado con XML, JSON tiene menos etiquetas y caracteres repetitivos.</p>
+                    <p><strong>Soporte nativo:</strong> JavaScript puede trabajar directamente con JSON sin bibliotecas adicionales.</p>
+                    <p><strong>Tipado flexible:</strong> Soporta strings, números, booleanos, arrays, objetos y null.</p>
+                </div>
+            </section>
+
+            <!-- TIPOS DE DATOS -->
+            <section id="tipos-datos">
+                <h2>🔤 Tipos de Datos en JSON</h2>
+                <div class="elementos-list">
+                    <ul>
+                        <li><strong>String (Cadena):</strong> Texto entre comillas dobles. Ejemplo: <code>"Hola Mundo"</code></li>
+                        <li><strong>Number (Número):</strong> Enteros o decimales. Ejemplo: <code>42</code>, <code>3.14</code></li>
+                        <li><strong>Boolean (Booleano):</strong> Valores <code>true</code> o <code>false</code></li>
+                        <li><strong>Array (Arreglo):</strong> Lista ordenada de valores. Ejemplo: <code>[1, 2, 3]</code></li>
+                        <li><strong>Object (Objeto):</strong> Colección de pares clave-valor. Ejemplo: <code>{"nombre": "Juan"}</code></li>
+                        <li><strong>Null:</strong> Representa un valor nulo o vacío. Ejemplo: <code>null</code></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- COMPARACIÓN XML VS JSON -->
+            <section id="comparacion">
+                <h2>⚖️ JSON vs XML</h2>
+                <div class="comparacion">
+                    <div class="comparacion-item">
+                        <h4>✅ Ventajas de JSON</h4>
+                        <ul>
+                            <li>Más compacto y legible</li>
+                            <li>Parsing más rápido</li>
+                            <li>Soporte nativo en JavaScript</li>
+                            <li>Menos verboso</li>
+                            <li>Ideal para APIs modernas</li>
+                        </ul>
+                    </div>
+                    <div class="comparacion-item">
+                        <h4>✅ Ventajas de XML</h4>
+                        <ul>
+                            <li>Soporta atributos</li>
+                            <li>Validación con esquemas (XSD)</li>
+                            <li>Mejor para documentos complejos</li>
+                            <li>Soporta comentarios nativamente</li>
+                            <li>Más establecido en sistemas legacy</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EJEMPLO DE CÓDIGO -->
+            <section id="ejemplo-codigo">
+                <h2>💻 Ejemplo de JSON - Biblioteca</h2>
+                <p>A continuación se muestra el mismo ejemplo de la biblioteca, pero en formato JSON:</p>
+
+                <div class="codigo">
+{
+  <span class="key">"biblioteca"</span>: {
+    <span class="key">"nombre"</span>: <span class="string">"Biblioteca Central"</span>,
+    <span class="key">"ciudad"</span>: <span class="string">"Santo Domingo"</span>,
+    <span class="key">"libros"</span>: [
+      {
+        <span class="key">"id"</span>: <span class="string">"001"</span>,
+        <span class="key">"titulo"</span>: <span class="string">"Cien Años de Soledad"</span>,
+        <span class="key">"autor"</span>: {
+          <span class="key">"nombre"</span>: <span class="string">"Gabriel"</span>,
+          <span class="key">"apellido"</span>: <span class="string">"García Márquez"</span>
+        },
+        <span class="key">"año"</span>: <span class="number">1967</span>,
+        <span class="key">"genero"</span>: <span class="string">"Ficción"</span>,
+        <span class="key">"precio"</span>: {
+          <span class="key">"valor"</span>: <span class="number">15.99</span>,
+          <span class="key">"moneda"</span>: <span class="string">"USD"</span>
+        },
+        <span class="key">"disponible"</span>: <span class="boolean">true</span>,
+        <span class="key">"etiquetas"</span>: [<span class="string">"clásico"</span>, <span class="string">"realismo mágico"</span>, <span class="string">"latinoamericano"</span>]
+      },
+      {
+        <span class="key">"id"</span>: <span class="string">"002"</span>,
+        <span class="key">"titulo"</span>: <span class="string">"Don Quijote de la Mancha"</span>,
+        <span class="key">"autor"</span>: {
+          <span class="key">"nombre"</span>: <span class="string">"Miguel"</span>,
+          <span class="key">"apellido"</span>: <span class="string">"de Cervantes"</span>
+        },
+        <span class="key">"año"</span>: <span class="number">1605</span>,
+        <span class="key">"genero"</span>: <span class="string">"Novela"</span>,
+        <span class="key">"precio"</span>: {
+          <span class="key">"valor"</span>: <span class="number">12.50</span>,
+          <span class="key">"moneda"</span>: <span class="string">"USD"</span>
+        },
+        <span class="key">"disponible"</span>: <span class="boolean">false</span>,
+        <span class="key">"etiquetas"</span>: [<span class="string">"clásico"</span>, <span class="string">"caballería"</span>, <span class="string">"español"</span>]
+      },
+      {
+        <span class="key">"id"</span>: <span class="string">"003"</span>,
+        <span class="key">"titulo"</span>: <span class="string">"El Principito"</span>,
+        <span class="key">"autor"</span>: {
+          <span class="key">"nombre"</span>: <span class="string">"Antoine"</span>,
+          <span class="key">"apellido"</span>: <span class="string">"de Saint-Exupéry"</span>
+        },
+        <span class="key">"año"</span>: <span class="number">1943</span>,
+        <span class="key">"genero"</span>: <span class="string">"Fábula"</span>,
+        <span class="key">"precio"</span>: {
+          <span class="key">"valor"</span>: <span class="number">9.99</span>,
+          <span class="key">"moneda"</span>: <span class="string">"USD"</span>
+        },
+        <span class="key">"disponible"</span>: <span class="boolean">true</span>,
+        <span class="key">"etiquetas"</span>: [<span class="string">"infantil"</span>, <span class="string">"filosófico"</span>, <span class="string">"ilustrado"</span>]
+      }
+    ]
+  }
+}
+                </div>
+
+                <div class="elementos-list">
+                    <h3>🔍 Elementos del Ejemplo:</h3>
+                    <ul>
+                        <li><strong>Objeto raíz:</strong> Todo está contenido dentro de llaves <code>{}</code></li>
+                        <li><strong>Pares clave-valor:</strong> Formato <code>"clave": valor</code> separados por comas</li>
+                        <li><strong>Arrays:</strong> Listas de valores entre corchetes <code>[]</code></li>
+                        <li><strong>Objetos anidados:</strong> Objetos dentro de otros objetos para estructuras complejas</li>
+                        <li><strong>Tipos de datos mixtos:</strong> Strings, números, booleanos y arrays en un mismo documento</li>
+                        <li><strong>Sin etiquetas de cierre:</strong> Más compacto que XML</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- EJEMPLO FUNCIONAL -->
+            <section id="ejemplo-funcional">
+                <h2>🚀 Ejemplo Funcional - Datos Cargados Dinámicamente</h2>
+                <p>A continuación, se muestra cómo JavaScript puede leer y procesar JSON para mostrar los datos en la página web:</p>
+                
+                <div id="contenido" class="loading">
+                    📚 Cargando libros desde JSON...
+                </div>
+            </section>
+
+            <!-- CÓDIGO JAVASCRIPT -->
+            <section id="codigo-javascript">
+                <h2>🔧 Cómo Trabajar con JSON en JavaScript</h2>
+                <div class="json-raw">
+                    <h4>Convertir JSON String a Objeto JavaScript:</h4>
+                    <pre>
+// De String a Objeto
+const jsonString = '{"nombre": "Juan", "edad": 30}';
+const objeto = JSON.parse(jsonString);
+console.log(objeto.nombre); // "Juan"
+                    </pre>
+                </div>
+
+                <div class="json-raw">
+                    <h4>Convertir Objeto JavaScript a JSON String:</h4>
+                    <pre>
+// De Objeto a String
+const persona = {
+    nombre: "María",
+    edad: 25,
+    ciudad: "Santo Domingo"
+};
+const jsonString = JSON.stringify(persona);
+console.log(jsonString); 
+// '{"nombre":"María","edad":25,"ciudad":"Santo Domingo"}'
+                    </pre>
+                </div>
+
+                <div class="json-raw">
+                    <h4>Cargar JSON desde una API:</h4>
+                    <pre>
+// Fetch API
+fetch('biblioteca.json')
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        // Trabajar con los datos
+    })
+    .catch(error => console.error('Error:', error));
+                    </pre>
+                </div>
+            </section>
+
+            <!-- CONCLUSIÓN -->
+            <section id="conclusion">
+                <h2>✅ Conclusión</h2>
+                <p>
+                    JSON se ha convertido en el formato estándar para el intercambio de datos en la web moderna 
+                    debido a su <strong>simplicidad</strong>, <strong>eficiencia</strong> y <strong>facilidad de uso</strong>. 
+                    Es especialmente popular en aplicaciones web modernas, APIs RESTful y microservicios. Su soporte 
+                    nativo en JavaScript y su sintaxis intuitiva lo hacen ideal tanto para desarrolladores 
+                    principiantes como experimentados.
+                </p>
+            </section>
+        </div>
+
+        <footer>
+            <p>© 2024 - Ejemplo educativo de JSON | Desarrollo Web</p>
+        </footer>
+    </div>
+
+    <script>
+        // Datos JSON simulados
+        const jsonData = {
+            "biblioteca": {
+                "nombre": "Biblioteca Central",
+                "ciudad": "Santo Domingo",
+                "libros": [
+                    {
+                        "id": "001",
+                        "titulo": "Cien Años de Soledad",
+                        "autor": {
+                            "nombre": "Gabriel",
+                            "apellido": "García Márquez"
+                        },
+                        "año": 1967,
+                        "genero": "Ficción",
+                        "precio": {
+                            "valor": 15.99,
+                            "moneda": "USD"
+                        },
+                        "disponible": true,
+                        "etiquetas": ["clásico", "realismo mágico", "latinoamericano"]
+                    },
+                    {
+                        "id": "002",
+                        "titulo": "Don Quijote de la Mancha",
+                        "autor": {
+                            "nombre": "Miguel",
+                            "apellido": "de Cervantes"
+                        },
+                        "año": 1605,
+                        "genero": "Novela",
+                        "precio": {
+                            "valor": 12.50,
+                            "moneda": "USD"
+                        },
+                        "disponible": false,
+                        "etiquetas": ["clásico", "caballería", "español"]
+                    },
+                    {
+                        "id": "003",
+                        "titulo": "El Principito",
+                        "autor": {
+                            "nombre": "Antoine",
+                            "apellido": "de Saint-Exupéry"
+                        },
+                        "año": 1943,
+                        "genero": "Fábula",
+                        "precio": {
+                            "valor": 9.99,
+                            "moneda": "USD"
+                        },
+                        "disponible": true,
+                        "etiquetas": ["infantil", "filosófico", "ilustrado"]
+                    }
+                ]
+            }
+        };
+
+        // Simular un pequeño delay para mostrar el efecto de carga
+        setTimeout(() => {
+            const biblioteca = jsonData.biblioteca;
+            const libros = biblioteca.libros;
+            let html = `<div style="text-align: center; margin-bottom: 20px;">
+                            <h3 style="color: #f5576c;">🏛️ ${biblioteca.nombre}</h3>
+                            <p style="color: #666;">📍 ${biblioteca.ciudad}</p>
+                        </div>`;
+
+            libros.forEach(libro => {
+                const etiquetasHTML = libro.etiquetas
+                    .map(etiqueta => `<span style="background: #f093fb; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8em; margin-right: 5px;">${etiqueta}</span>`)
+                    .join('');
+
+                html += `
+                    <div class="libro">
+                        <h3>📖 ${libro.titulo}</h3>
+                        <p><strong>Autor:</strong> ${libro.autor.nombre} ${libro.autor.apellido}</p>
+                        <p><strong>Año de publicación:</strong> ${libro.año}</p>
+                        <p><strong>Género:</strong> ${libro.genero}</p>
+                        <p><strong>ID del libro:</strong> ${libro.id}</p>
+                        <div style="margin: 10px 0;">
+                            ${etiquetasHTML}
+                        </div>
+                        <span class="precio-tag">
+                            ${libro.precio.moneda} $${libro.precio.valor.toFixed(2)}
+                        </span>
+                        <span class="badge ${libro.disponible ? 'disponible' : 'no-disponible'}">
+                            ${libro.disponible ? '✓ Disponible' : '✗ No Disponible'}
+                        </span>
+                    </div>
+                `;
+            });
+
+            document.getElementById("contenido").innerHTML = html;
+        }, 1000);
+    </script>
+</body>
+</html>
